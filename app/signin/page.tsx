@@ -1,39 +1,36 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
+import {appConfig} from "@/constants/appConfig";
+import { useRouter } from "next/navigation";
 import { FcGoogle } from "react-icons/fc";
 import { FaFacebookF, FaApple } from "react-icons/fa";
 
-const socialOptions = [
-  {
-    name: "Google",
-    icon: <FcGoogle size={22} />,
-  },
-
-  {
-    name: "Facebook",
-    icon: <FaFacebookF size={20} color="#1877F2" />,
-  },
-
-  {
-    name: "Apple",
-    icon: <FaApple size={22} />,
-  },
-];
-
 export default function SignInPage() {
+  const router = useRouter();
+  // accountType: user / driver
+  const [accountType, setAccountType] = useState<"user" | "driver">("user");
+  // mode: login / signup
+  const [mode, setMode] = useState<"login" | "signup">("login");
+
+  const socialOptions = [
+    { name: "Google", icon: <FcGoogle size={22} /> },
+    { name: "Facebook", icon: <FaFacebookF size={20} color="#1877F2" /> },
+    { name: "Apple", icon: <FaApple size={22} /> },
+  ];
+
   return (
     <div className="signin-page">
       <section className="signin-panel">
 
+        {/* LEFT COPY */}
         <div className="signin-copy">
-          <span className="signin-eyebrow">
-            RealTimeCabs account access
-          </span>
-
+          <span className="signin-eyebrow">RealTimeCabs account access</span>
           <h1>
-            Sign in to book, track, or drive with RealTimeCabs.
+            {mode === "login"
+              ? "Sign in to book, track, or drive"
+              : "Create your account"}
           </h1>
-
           <p>
             Choose your account type, continue with email,
             or use a social account to access your ride dashboard.
@@ -46,31 +43,88 @@ export default function SignInPage() {
           </div>
         </div>
 
-        <div className="signin-card">
+        {/* RIGHT CARD */}
+        <div className="signin-card glass-box">
 
-          <h2>Sign in to your account</h2>
+          {/* ACCOUNT TYPE SWITCH */}
+         {/* LOGO */}
+         <Link
+  href="/"
+  className="flex items-center -mt-5"
+  aria-label={`${appConfig.name} home`}
+>
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "center",
+      marginBottom: "12px",
+    }}
+  >
+    <img
+      src="/logo/cablogosvg.svg"
+      alt="Logo"
+      style={{
+        width: "200px",
+        height: "120px",
+        objectFit: "contain",
+      }}
+    />
+  </div>
+</Link>
 
-          <p className="muted">
-            Access your profile, ride history,
-            and realtime trip updates.
-          </p>
-
-          <div
-            className="account-switch"
-            aria-label="Choose account type"
-          >
-            <Link href="/login/user">User</Link>
-            <Link href="/login/driver">Driver</Link>
+{/* ACCOUNT TYPE SWITCH */}
+<div className="account-switch">
+            <button
+              className={accountType === "user" ? "active" : ""}
+              onClick={() => setAccountType("user")}
+              title="User"
+            >
+              User
+            </button>
+            <button
+              className={accountType === "driver" ? "active" : ""}
+              onClick={() => setAccountType("driver")}
+              title="Driver"
+            >
+              Driver
+            </button>
           </div>
 
-          <form className="signin-form">
+          {/* FORM */}
+          <form
+            className="signin-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const target = e.target as typeof e.target & {
+                email: { value: string };
+                password: { value: string };
+                confirmPassword?: { value: string };
+              };
 
+              if (!target.email.value) return alert("Email is required");
+              if (!target.password.value) return alert("Password is required");
+              if (
+                mode === "signup" &&
+                target.confirmPassword &&
+                target.password.value !== target.confirmPassword.value
+              )
+                return alert("Passwords do not match");
+
+              alert(
+                `${mode === "login" ? "Logging in" : "Signing up"} as ${
+                  accountType
+                }`
+              );
+            }}
+          >
             <label>
               Email address
               <input
                 className="input"
                 type="email"
                 placeholder="you@example.com"
+                name="email"
+                required
               />
             </label>
 
@@ -80,13 +134,27 @@ export default function SignInPage() {
                 className="input"
                 type="password"
                 placeholder="Enter password"
+                name="password"
+                required
               />
             </label>
 
-            <button className="button" type="submit">
-              Sign In
-            </button>
+            {mode === "signup" && (
+              <label>
+                Confirm Password
+                <input
+                  className="input"
+                  type="password"
+                  placeholder="Confirm password"
+                  name="confirmPassword"
+                  required
+                />
+              </label>
+            )}
 
+            <button className="button" type="submit">
+              {mode === "login" ? "Sign In" : "Sign Up"} as {accountType}
+            </button>
           </form>
 
           <div className="signin-divider">
@@ -95,56 +163,37 @@ export default function SignInPage() {
 
           {/* SOCIAL LOGIN */}
           <div className="social-login-grid">
+            {socialOptions.map((s, idx) => (
+              <button key={idx} type="button">
+                {s.icon} {s.name}
+              </button>
+            ))}
+          </div>
 
-  {/* GOOGLE */}
-  <button
-    type="button"
-    onClick={() => {
-      window.location.href =
-        "http://192.168.1.6:8081/oauth2/authorization/google";
-    }}
-  >
-    <FcGoogle size={22} />
-    Google
-  </button>
-
-  {/* FACEBOOK */}
-  <button
-    type="button"
-    onClick={() => {
-      window.location.href =
-        "http://192.168.1.6:8081/oauth2/authorization/facebook";
-    }}
-  >
-    <FaFacebookF size={20} color="#1877F2" />
-    Facebook
-  </button>
-
-  {/* APPLE */}
-  <button
-    type="button"
-    onClick={() => {
-      window.location.href =
-        "http://192.168.1.6:8081/oauth2/authorization/apple";
-    }}
-  >
-    <FaApple size={22} />
-    Apple
-  </button>
-
-</div>
-
+          FOOTER
           <p className="signin-register">
-            New here?{" "}
-            <Link href="/register/user">
-              Create user account
-            </Link>{" "}
-            or{" "}
-            <Link href="/register/driver">
-              join as driver
-            </Link>.
+            {mode === "login" ? (
+              <>
+                New here?{" "}
+                <button
+                  onClick={() => setMode("signup")}
+                  className="link-button"
+                >
+                  Create account
+                </button>
+              </>
+            ) : (
+              <>
+                Already have an account?{" "}
+                <button
+                  onClick={() => setMode("login")}
+                  className="link-button"
+                >
+                  Sign in
+                </button>
+              </>
+            )}
           </p>
-
         </div>
       </section>
     </div>

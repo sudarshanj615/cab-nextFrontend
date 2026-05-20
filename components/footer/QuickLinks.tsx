@@ -7,7 +7,7 @@ export function QuickLinks() {
     { label: "Parcel", href: "/parcel" },
     { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
-    { label: "Support", href: "/support" },
+    // { label: "Support", href: "/support" },
   ];
 
   return (
@@ -48,7 +48,7 @@ export function ServiceLinks() {
     { label: "Bike Ride", href: "/dashboard/user/book-ride" },
     { label: "Scooty Ride", href: "/dashboard/user/book-ride" },
     { label: "SUV Ride", href: "/dashboard/user/book-ride" },
-    { label: "Parcel Delivery", href: "/parcel" },
+    // { label: "Parcel Delivery", href: "/parcel" },
   ];
 
   return (

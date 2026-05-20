@@ -10,7 +10,7 @@ export const routes = {
   driverDashboard: "/dashboard/driver",
   about: "/about",
   contact: "/contact",
-  support: "/support",
+  // support: "/support",
 };
 
 export const navLinks = [
@@ -18,5 +18,5 @@ export const navLinks = [
   { label: "Parcel", href: routes.parcel },
   { label: "About", href: routes.about },
   { label: "Contact", href: routes.contact },
-  { label: "Support", href: routes.support },
+  // { label: "Support", href: routes.support },
 ];

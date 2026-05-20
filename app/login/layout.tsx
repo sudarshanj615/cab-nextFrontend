@@ -1,17 +1,3 @@
-"use client";
-
-import { useRouter } from "next/navigation";
-import { UserLoginForm } from "@/components/auth/UserLoginForm";
-
-export default function UserLoginPage() {
-
-  const router = useRouter();
-
-  const handleLogin = () => {
-    router.push("/profile");
-  };
-
-  return (
-    <UserLoginForm onLogin={handleLogin} />
-  );
+export default function LoginLayout({ children }: { children: React.ReactNode }) {
+  return <div className="page-shell container">{children}</div>;
 }
